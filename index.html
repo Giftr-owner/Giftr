@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giftr — Personal. Smart. Thoughtful.</title>
+<meta name="description" content="Giftr thinks about who you're buying for, what you're celebrating, and what they're into — then finds thoughtful gift ideas.">
+<style>
+:root{
+  --ivory:#fbf8f2; --paper:#fffdf9; --ink:#252b3b; --muted:#697089;
+  --lav:#9b87d7; --lav2:#c8bce9; --pink:#edb7c5; --peach:#f5d3b0;
+  --mint:#bfdccc; --blue:#bcc9dc; --line:#e8e3da; --shadow:0 18px 50px rgba(48,42,72,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.nav{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6vw;background:rgba(251,248,242,.92);backdrop-filter:blur(12px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-g{width:43px;height:43px;display:grid;place-items:center;font-family:Georgia,serif;font-size:44px;line-height:1;font-weight:700;color:#9a86d5;position:relative}
+.logo-g:before,.logo-g:after{content:"";position:absolute;border:4px solid #b59de1;width:19px;height:10px;border-radius:100% 100% 20% 100%;top:1px}
+.logo-g:before{left:6px;transform:rotate(22deg)}
+.logo-g:after{right:4px;transform:rotate(-22deg)}
+.wordmark{font-family:Georgia,serif;font-size:30px;font-weight:700;letter-spacing:-1.5px}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{color:#39415a;text-decoration:none;font-size:14px}
+.nav-actions{display:flex;gap:10px}
+.btn{border:1px solid #a79bd0;background:transparent;color:#38405a;border-radius:999px;padding:12px 22px;font-weight:600;transition:.2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,#8d77cd,#a995dc);color:white;border-color:transparent;box-shadow:0 8px 22px rgba(141,119,205,.22)}
+.btn.small{padding:10px 17px;font-size:14px}
+.hero{text-align:center;padding:92px 20px 45px;max-width:1000px;margin:auto}
+.hero .brand-large{display:flex;justify-content:center;align-items:center;gap:14px}
+.hero .logo-g{width:85px;height:85px;font-size:84px}
+.hero .wordmark{font-size:92px;letter-spacing:-6px}
+.tagline{font-family:Georgia,serif;font-size:27px;line-height:1.45;max-width:850px;margin:34px auto 0;color:#39415a}
+.tagline em{color:#8f79c9}
+.dots{display:flex;justify-content:center;gap:12px;margin:28px 0}
+.dot{width:13px;height:13px;border-radius:50%}
+.d1{background:#b7a5e4}.d2{background:#efb8c7}.d3{background:#f1cfae}.d4{background:#bcdacb}.d5{background:#b9c7dc}
+.hero-actions{display:flex;justify-content:center;gap:14px;margin:30px 0 38px}
+.big-btn{padding:16px 30px;font-size:16px}
+.trust{display:flex;justify-content:center;gap:0;max-width:800px;margin:auto}
+.trust-item{padding:0 35px;border-right:1px solid var(--line);display:flex;align-items:center;gap:10px;color:#58627c;font-size:14px}
+.trust-item:last-child{border:0}
+.icon{font-size:22px}
+.privacy{max-width:860px;margin:25px auto 70px;background:#f1eff7;border:1px solid #e5e0ef;border-radius:28px;padding:25px 34px;display:flex;align-items:center;gap:22px;text-align:left}
+.lock{font-size:29px}
+.privacy h3{margin:0 0 7px;font-size:13px;letter-spacing:3px}
+.privacy p{margin:0;color:#697089;font-size:13px;line-height:1.6}
+.section{padding:65px 6vw}
+.section h2{font-family:Georgia,serif;text-align:center;font-size:40px;margin:0 0 14px}
+.section .sub{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1050px;margin:auto}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.card h3{margin:10px 0 8px;font-family:Georgia,serif;font-size:23px}
+.card p{color:var(--muted);line-height:1.6;margin:0}
+.footer{padding:30px 6vw;border-top:1px solid var(--line);text-align:center;color:#7b8295;font-size:13px}
+#app{display:none}
+.app-shell{min-height:100vh;background:var(--ivory)}
+.app-header{padding:24px 6vw;display:flex;justify-content:space-between;align-items:center}
+.progress{height:5px;background:#ebe7df}
+.progress>div{height:100%;background:linear-gradient(90deg,#9a84d4,#d7aeca);transition:.3s}
+.form-wrap{max-width:760px;margin:45px auto 90px;padding:0 20px}
+.step-label{text-align:center;color:#8b82a4;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.form-title{font-family:Georgia,serif;font-size:45px;text-align:center;margin:12px 0}
+.form-sub{text-align:center;color:var(--muted);margin-bottom:35px}
+.options{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.option{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;transition:.2s;display:flex;gap:14px;align-items:center}
+.option:hover,.option.selected{border-color:#a795d8;box-shadow:0 8px 25px rgba(110,90,160,.1);transform:translateY(-1px)}
+.option .emoji{font-size:26px}
+.option strong{display:block}
+.option span{font-size:13px;color:var(--muted)}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:650;margin-bottom:8px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:15px 16px;outline:none;color:var(--ink)}
+.field textarea{min-height:130px;resize:vertical}
+.field input:focus,.field textarea:focus{border-color:#a795d8;box-shadow:0 0 0 4px rgba(167,149,216,.12)}
+.budget-row{display:flex;gap:10px;flex-wrap:wrap}
+.budget{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:12px 17px}
+.budget.selected{border-color:#9c87d5;background:#f0ebfb}
+.form-actions{display:flex;justify-content:space-between;margin-top:30px}
+.results{max-width:1120px;margin:0 auto;padding:25px 20px 80px}
+.results-hero{text-align:center;padding:45px 0}
+.results-hero h1{font-family:Georgia,serif;font-size:52px;margin:12px 0}
+.results-hero p{color:var(--muted);max-width:650px;margin:auto;line-height:1.6}
+.result-section{margin-top:40px}
+.result-section h2{font-family:Georgia,serif;font-size:31px;margin-bottom:5px}
+.result-section>p{color:var(--muted);margin-top:0}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.product{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.product-art{height:150px;border-radius:16px;background:linear-gradient(135deg,#eee8fb,#fff2ef);display:grid;place-items:center;font-size:55px}
+.product h3{font-family:Georgia,serif;margin:15px 0 5px;font-size:21px}
+.price{font-weight:700}
+.why{color:var(--muted);font-size:13px;line-height:1.55;margin:10px 0}
+.badge{display:inline-block;background:#f1edf9;color:#7564a9;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:700}
+.product .btn{margin-top:12px;width:100%}
+.hidden{display:none!important}
+.auth-dialog{width:min(440px,calc(100% - 32px));border:1px solid var(--line);border-radius:24px;padding:30px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
+.auth-dialog::backdrop{background:rgba(37,43,59,.45)}
+.auth-dialog h2{font:700 32px Georgia,serif;margin:0 0 8px}
+.auth-dialog p{color:var(--muted);line-height:1.5}
+.auth-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.auth-close{border:0;background:transparent;color:var(--ink);font-size:26px;line-height:1;padding:0 4px}
+.auth-dialog .btn.primary{width:100%}
+.auth-message{min-height:1.5em;font-size:14px}
+.auth-message.error{color:#a22b41}
+.auth-switch{margin:18px 0 0;text-align:center;font-size:14px}
+.auth-switch button{border:0;background:none;color:#675491;text-decoration:underline;font-weight:600}
+.auth-status{font-size:13px;color:var(--muted);align-self:center;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:500px){.nav{padding:0 12px}.nav-actions{gap:5px}.nav-actions .btn.small{padding:9px 10px;font-size:12px}.auth-status{max-width:75px}.auth-dialog{padding:24px}}
+@media(max-width:850px){
+ .navlinks{display:none}.hero{padding-top:60px}.hero .wordmark{font-size:65px}.hero .logo-g{font-size:60px;width:62px;height:62px}.tagline{font-size:21px}.trust{flex-direction:column;gap:15px}.trust-item{border:0;justify-content:center}.cards,.product-grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}.privacy{margin-left:20px;margin-right:20px}.form-title{font-size:37px}
+}
+</style>
+</head>
+<body>
+
+<div id="home">
+<header class="nav">
+  <a class="brand" href="#">
+    <span class="logo-g">G</span><span class="wordmark">iftr</span>
+  </a>
+  <nav class="navlinks">
+    <a href="#how">How It Works</a>
+    <a href="#ideas">Gift Ideas</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="nav-actions">
+    <span class="auth-status" id="auth-status" aria-live="polite">Checking session…</span>
+    <button class="btn small hidden" id="login-button">Log In</button>
+    <button class="btn primary small hidden" id="signup-button">Create Account</button>
+    <button class="btn small hidden" id="logout-button">Log Out</button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="brand-large"><span class="logo-g">G</span><span class="wordmark">iftr</span></div>
+  <div class="dots"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="dot d4"></span><span class="dot d5"></span></div>
+  <p class="tagline">Tell Giftr who you're buying for, what you're celebrating, and what they're into. <em>We'll do the thinking.</em></p>
+  <div class="hero-actions">
+    <button class="btn primary big-btn" onclick="startGiftr()">✦ &nbsp; Find the perfect gift &nbsp; →</button>
+    <button class="btn big-btn" id="hero-signup">Create Account</button>
+  </div>
+  <div class="trust">
+    <div class="trust-item"><span class="icon">♢</span> Your privacy matters</div>
+    <div class="trust-item"><span class="icon">✦</span> AI-powered recommendations</div>
+    <div class="trust-item"><span class="icon">♡</span> Thoughtful gifts for every relationship</div>
+  </div>
+</section>
+
+<div class="privacy">
+  <div class="lock">♙</div>
+  <div><h3>PRIVACY IS A BIG DEAL</h3><p>Giftr is designed around consent and transparency. We only use information you choose to provide or explicitly connect. Your information isn't sold, and social profiles are never accessed without permission.</p></div>
+</div>
+
+<section class="section" id="how">
+  <h2>How Giftr thinks</h2>
+  <p class="sub">The relationship, occasion, timing, budget and personality all change what makes a gift feel right.</p>
+  <div class="cards">
+    <div class="card"><div class="icon">①</div><h3>Tell us about them</h3><p>Choose the relationship, occasion, date, budget and the things they love.</p></div>
+    <div class="card"><div class="icon">②</div><h3>Giftr connects the dots</h3><p>Giftr considers the context instead of treating every gift search the same.</p></div>
+    <div class="card"><div class="icon">③</div><h3>Get thoughtful ideas</h3><p>See four curated sections, each with a clear explanation of why the gift fits.</p></div>
+  </div>
+</section>
+
+<section class="section" id="ideas">
+  <h2>Gift ideas, without the guesswork</h2>
+  <p class="sub">From first dates to family birthdays and colleague thank-yous, Giftr adapts to the person and the moment.</p>
+</section>
+
+<section class="section" id="about">
+  <h2>Personal. Smart. Thoughtful.</h2>
+  <p class="sub">Giftr is built around one simple idea: the best gift isn't necessarily the most expensive one. It's the one that feels like you actually know them.</p>
+</section>
+</main>
+<footer class="footer">© 2026 Giftr · Personal. Smart. Thoughtful.</footer>
+</div>
+
+<div id="app" class="app-shell">
+<header class="app-header">
+  <a class="brand" href="#" onclick="goHome();return false;"><span class="logo-g">G</span><span class="wordmark">iftr</span></a>
+  <button class="btn small" onclick="goHome()">Exit</button>
+</header>
+<div class="progress"><div id="progressBar" style="width:14%"></div></div>
+<div id="form" class="form-wrap"></div>
+<div id="results" class="results hidden"></div>
+</div>
+
+<dialog class="auth-dialog" id="auth-dialog" aria-labelledby="auth-title">
+  <div class="auth-heading"><div><h2 id="auth-title">Log In</h2><p id="auth-description">Welcome back to Giftr.</p></div><button class="auth-close" id="auth-close" type="button" aria-label="Close">&times;</button></div>
+  <form id="auth-form">
+    <div class="field"><label for="auth-email">Email</label><input id="auth-email" type="email" autocomplete="email" required></div>
+    <div class="field"><label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" minlength="6" required></div>
+    <p class="auth-message" id="auth-message" role="status" aria-live="polite"></p>
+    <button class="btn primary" id="auth-submit" type="submit">Log In</button>
+  </form>
+  <p class="auth-switch"><span id="auth-switch-label">New to Giftr?</span> <button id="auth-switch" type="button">Create Account</button></p>
+</dialog>
+<script type="module" src="/auth.js"></script>
+<script>
+const state={step:1, relationship:"", vibe:"", occasion:"", date:"", budget:"", details:"", name:""};
+const relationships=[
+ ["👨‍👩‍👧","Family","A parent, sibling, relative or family member"],
+ ["🧑‍🤝‍🧑","Friend","A close friend or someone you know well"],
+ ["💝","Crush","Someone you like and want to impress"],
+ ["❤️","Partner","Someone you're in a relationship with"],
+ ["🎓","Classmate","Someone from school or university"],
+ ["💼","Colleague","Someone you work with"],
+ ["✨","Other","Tell us who they are"]
+];
+const vibes=[
+ ["🌿","Non-romantic","Thoughtful and casual"],
+ ["✨","Flirty","A subtle hint without going too far"],
+ ["❤️","Romantic","Clearly meaningful and romantic"]
+];
+const occasions=[
+ ["🎂","Birthday"],["🎄","Christmas"],["🎓","Graduation"],["🏆","Achievement"],
+ ["💐","Thank you"],["✨","Just because"],["🎉","Celebration"],["✏️","Other"]
+];
+const budgets=["Under £20","£20–£50","£50–£100","£100+"];
+
+function startGiftr(){document.getElementById("home").style.display="none";document.getElementById("app").style.display="block";state.step=1;renderStep();}
+function goHome(){document.getElementById("app").style.display="none";document.getElementById("home").style.display="block";window.scrollTo(0,0)}
+function progress(){const total=6;document.getElementById("progressBar").style.width=Math.min(100,((state.step-1)/(total-1))*100)+"%";}
+function esc(s){return (s||"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+
+function renderStep(){
+ progress();
+ const f=document.getElementById("form");
+ if(state.step===1){
+  f.innerHTML=`<div class="step-label">Step 1 of 6</div><h1 class="form-title">Who are you buying for?</h1><p class="form-sub">The relationship helps Giftr understand what kind of gift will feel right.</p><div class="options">${relationships.map((x,i)=>`<button class="option ${state.relationship===x[1]?'selected':''}" onclick="pickRel('${x[1]}')"><span class="emoji">${x[0]}</span><span><strong>${x[1]}</strong><span>${x[2]}</span></span></button>`).join("")}</div>`;
+ } else if(state.step===2 && (state.relationship==="Crush"||state.relationship==="Partner")){
+  f.innerHTML=`<div class="step-label">Step 2 of 6</div><h1 class="form-title">What's the vibe?</h1><p class="form-sub">We'll keep recommendations appropriate to the relationship and the moment.</p><div class="options">${vibes.map(x=>`<button class="option ${state.vibe===x[1]?'selected':''}" onclick="pickVibe('${x[1]}')"><span class="emoji">${x[0]}</span><span><strong>${x[1]}</strong><span>${x[2]}</span></span></button>`).join("")}</div>`;
+ } else {
+  const s=state.step;
+  if(s===2 || s===3){
+   const occasionStep=(state.relationship==="Crush"||state.relationship==="Partner")?3:2;
+   f.innerHTML=`<div class="step-label">Step ${s} of 6</div><h1 class="form-title">What's the occasion?</h1><p class="form-sub">A first date, for example, calls for a very different kind of gift than a birthday.</p><div class="options">${occasions.map(x=>`<button class="option ${state.occasion===x[1]?'selected':''}" onclick="pickOcc('${x[1]}')"><span class="emoji">${x[0]}</span><strong>${x[1]}</strong></button>`).join("")}</div>`;
+  }
+  else if(s===4){
+   f.innerHTML=`<div class="step-label">Step 4 of 6</div><h1 class="form-title">When are you giving it?</h1><p class="form-sub">This can help Giftr think about timing and, later, delivery.</p><div class="field"><label>Gift date</label><input type="date" value="${state.date}" onchange="state.date=this.value"></div><div class="field"><label>Budget</label><div class="budget-row">${budgets.map(b=>`<button class="budget ${state.budget===b?'selected':''}" onclick="state.budget='${b}';renderStep()">${b}</button>`).join("")}</div></div><div class="form-actions"><button class="btn" onclick="back()">← Back</button><button class="btn primary" onclick="next()">Continue →</button></div>`;
+  } else if(s===5){
+   f.innerHTML=`<div class="step-label">Step 5 of 6</div><h1 class="form-title">Tell us about them</h1><p class="form-sub">The more useful the clues, the more personal Giftr can be.</p><div class="field"><label>Their name (optional)</label><input placeholder="e.g. Maya" value="${esc(state.name)}" oninput="state.name=this.value"></div><div class="field"><label>What are they into?</label><textarea placeholder="Books, football, skincare, gaming, dogs, music, art...">${esc(state.details)}</textarea></div><div class="field"><label>Anything they dislike or already own?</label><textarea placeholder="Optional — this helps Giftr avoid bad matches."></textarea></div><div class="form-actions"><button class="btn" onclick="back()">← Back</button><button class="btn primary" onclick="state.details=document.querySelectorAll('textarea')[0].value;next()">Find their gifts →</button></div>`;
+  }
+ }
+ if((state.step===1)||(state.step===2 && (state.relationship==="Crush"||state.relationship==="Partner"))||(state.step===3 && state.occasion==="")) {
+   if(state.step>1) f.innerHTML+=`<div class="form-actions"><button class="btn" onclick="back()">← Back</button></div>`;
+ }
+}
+function pickRel(v){state.relationship=v;state.vibe="";state.step= v==="Crush"||v==="Partner"?2:2;renderStep();}
+function pickVibe(v){state.vibe=v;state.step=3;renderStep();}
+function pickOcc(v){
+ state.occasion=v;
+ if(v==="Other"){} 
+ state.step=4;renderStep();
+}
+function next(){if(state.step===4 && (!state.budget||!state.date)){alert("Please choose a date and budget first.");return} if(state.step===4)state.step=5;else if(state.step===5){showResults();return}else state.step++;renderStep();}
+function back(){
+ if(state.step===1){goHome();return}
+ if(state.step===3 && (state.relationship==="Crush"||state.relationship==="Partner")) state.step=2;
+ else if(state.step===4) state.step=(state.relationship==="Crush"||state.relationship==="Partner")?3:2;
+ else state.step--;
+ renderStep();
+}
+function showResults(){
+ document.getElementById("form").classList.add("hidden");
+ document.getElementById("results").classList.remove("hidden");
+ const person=state.name||"them";
+ const romantic=(state.relationship==="Crush"||state.relationship==="Partner");
+ const vibe=state.vibe?` • ${state.vibe.toLowerCase()}`:"";
+ const sets=[
+  ["🎯","Perfect Match","The strongest matches for their interests and your occasion.",[
+   ["📚","A beautifully curated book or reading set","It connects directly with what they love and feels personal without being generic."],
+   ["🎁","A personalised hobby gift","Built around one of their strongest interests, rather than simply picking a popular product."],
+   ["✨","A premium version of something they already enjoy","A thoughtful upgrade can feel surprisingly personal."]
+  ]],
+  ["💭","Thoughtful","Gifts that show you paid attention.",[
+   ["📝","A personalised keepsake","A small detail can turn an ordinary gift into something memorable."],
+   ["☕","A cosy everyday favourite","Useful, personal and easy to enjoy again and again."],
+   ["📖","A book picked around their taste","Giftr can use genres, authors and interests to narrow the choice."]
+  ]],
+  ["🎉","Fun","Gifts that are meant to make them smile.",[
+   ["🎲","A clever game or puzzle","Great for someone who enjoys a challenge or doing something together."],
+   ["🐾","Something inspired by a favourite animal or hobby","A playful connection to something they already love."],
+   ["🎨","A creative activity","An experience or kit can be more memorable than another object."]
+  ]],
+  ["🎲","Unexpected","Less obvious ideas that still make sense.",[
+   ["🗺️","A small experience","A new activity can turn the gift into a memory."],
+   ["🔍","A mystery-inspired surprise","Especially useful when they enjoy stories, puzzles or discovery."],
+   ["🌟","A wildcard from a secondary interest","Giftr looks beyond their biggest hobby to find something they may not expect."]
+  ]]
+ ];
+ document.getElementById("results").innerHTML=`
+  <div class="results-hero"><div class="step-label">Giftr has been thinking</div><h1>Your gifts for ${esc(person)}.</h1><p>${esc(state.occasion)}${vibe} · ${esc(state.budget||"Your budget")} · tailored around what you've told us.</p></div>
+  ${sets.map(set=>`<section class="result-section"><h2>${set[0]} ${set[1]}</h2><p>${set[2]}</p><div class="product-grid">${set[3].map((p,i)=>`<article class="product"><div class="product-art">${p[0]}</div><span class="badge">${i===0?"Strong match":"Personalised idea"}</span><h3>${p[1]}</h3><div class="price">${state.budget||"Within your budget"}</div><p class="why"><strong>Why Giftr chose it:</strong> ${p[2]}</p><button class="btn">View gift →</button></article>`).join("")}</div></section>`).join("")}
+  <div style="text-align:center;margin-top:55px"><button class="btn" onclick="startGiftr()">↻ Start again</button></div>`;
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
